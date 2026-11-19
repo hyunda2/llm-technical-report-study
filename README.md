@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | 01 | Switch Transformers | [읽기 기록](posts/week-01/README.md) | 완료 |
 | 02 | Mixtral of Experts | [읽기 기록](posts/week-02/README.md) | 진행 중 |
-| 03 | DeepSeekMoE | [초안](posts/week-03/README.md) | 예정 |
+| 03 | DeepSeekMoE | [읽기 기록](posts/week-03/README.md) | 진행 중 |
 | 04 | DeepSeek-V3 | [초안](posts/week-04/README.md) | 예정 |
 | 05 | Qwen3.8-Next | [초안](posts/week-05/README.md) | 예정 |
 | 06 | Kimi K3 | [초안](posts/week-06/README.md) | 예정 |
