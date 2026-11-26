@@ -146,7 +146,7 @@ flowchart TD
 
 ```math
 \ell=xW_g,\qquad
-G(x)=\operatorname{Softmax}(\operatorname{Top2}(\ell)),\qquad
+G(x)=\mathrm{Softmax}(\mathrm{Top2}(\ell)),\qquad
 y=\sum_{i=0}^{7}G_i(x)E_i(x)
 ```
 
@@ -157,7 +157,7 @@ y=\sum_{i=0}^{7}G_i(x)E_i(x)
 Expert는 비선형 함수 SiLU와 원소별 곱을 쓰는 SwiGLU임; 아래는 열벡터 표기로 풀어 쓴 Expert 식임.
 
 ```math
-E_i(x)=W_{2,i}\left[\operatorname{SiLU}(W_{1,i}x)\odot(W_{3,i}x)\right]
+E_i(x)=W_{2,i}\left[\mathrm{SiLU}(W_{1,i}x)\odot(W_{3,i}x)\right]
 ```
 
 > 💭 **내 질문:** FFN은 비선형 변환이 맞는가; Figure 1의 Gate 전달 선은 Residual인가?

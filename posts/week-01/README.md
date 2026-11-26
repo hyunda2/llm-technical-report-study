@@ -136,7 +136,7 @@ x\in\mathbb{R}^{d},\quad W_r\in\mathbb{R}^{N\times d},\quad h(x)=W_rx
 
 ```math
 p_i(x)=\frac{\exp(h_i(x))}{\sum_{j=1}^{N}\exp(h_j(x))},\qquad
-i^*=\operatorname*{argmax}_i p_i(x),\qquad
+i^*=\mathrm*{argmax}_i p_i(x),\qquad
 y=p_{i^*}(x)E_{i^*}(x)
 ```
 
@@ -183,7 +183,7 @@ C\approx\frac{T}{N}\times c
 📝 Router를 그대로 두면 일부 Expert에 토큰이 집중되는 라우팅 붕괴가 생길 수 있어, 보조 손실을 더함.
 
 ```math
-f_i=\frac{1}{T}\sum_{x\in\mathcal B}\mathbf{1}\!\left[\operatorname*{argmax}_j p_j(x)=i\right],
+f_i=\frac{1}{T}\sum_{x\in\mathcal B}\mathbf{1}\!\left[\mathrm*{argmax}_j p_j(x)=i\right],
 \qquad
 P_i=\frac{1}{T}\sum_{x\in\mathcal B}p_i(x)
 ```

@@ -79,7 +79,7 @@ DeepSeek-V2 논문은 이 트레이드오프를 문제 삼았음: V2 Appendix D.
 c_t^{KV} &= W^{DKV} h_t &&\in\mathbb{R}^{d_c},\ d_c=512\\
 k_t^{C} &= W^{UK} c_t^{KV} &&\text{(Head별 Key로 Up-projection)}\\
 v_t^{C} &= W^{UV} c_t^{KV} &&\text{(Head별 Value로 Up-projection)}\\
-k_t^{R} &= \operatorname{RoPE}(W^{KR} h_t) &&\in\mathbb{R}^{d_h^R},\ d_h^R=64\\
+k_t^{R} &= \mathrm{RoPE}(W^{KR} h_t) &&\in\mathbb{R}^{d_h^R},\ d_h^R=64\\
 k_{t,i} &= [\,k_{t,i}^{C};\ k_t^{R}\,]
 \end{aligned}
 ```
@@ -112,7 +112,7 @@ V2 논문은 이 크기를 **그룹 2.25개짜리 GQA와 같은 수준**이라�
 🔎 매 스텝 `c`에서 128개 Head의 K·V를 복원하면 계산이 커 보임. 그런데 선형대수로 피할 수 있음.
 
 ```math
-q_i^{\top}k_{j,i}^{C}=q_i^{\top}\big(W_i^{UK}c_j\big)=\big(W_i^{UK\top}q_i\big)^{\top}c_j
+q_i^{\top}k_{j,i}^{C}=q_i^{\top}\left(W_i^{UK}c_j\right)=\left(W_i^{UK\top}q_i\right)^{\top}c_j
 ```
 
 `W^UK`를 Query 쪽에 미리 곱해 두면 Key를 복원하지 않고 **Latent `c`와 바로 내적**할 수 있음. 마찬가지로 `W^UV`는 출력 행렬 `W^O`에 흡수됨. 그래서 추론 시 K·V를 실제로 펼치지 않아도 됨.
@@ -153,7 +153,7 @@ flowchart LR
 🔎 FFN 구조는 3주차와 같은 원리임. 식 (12)는 다음과 같음.
 
 ```math
-h_t'=u_t+\sum_{i=1}^{N_s}\operatorname{FFN}_i^{(s)}(u_t)+\sum_{i=1}^{N_r}g_{i,t}\,\operatorname{FFN}_i^{(r)}(u_t)
+h_t'=u_t+\sum_{i=1}^{N_s}\mathrm{FFN}_i^{(s)}(u_t)+\sum_{i=1}^{N_r}g_{i,t}\,\mathrm{FFN}_i^{(r)}(u_t)
 ```
 
 | 항목 | 3주차 DeepSeekMoE 16B | DeepSeek-V3 |
@@ -185,8 +185,8 @@ h_t'=u_t+\sum_{i=1}^{N_s}\operatorname{FFN}_i^{(s)}(u_t)+\sum_{i=1}^{N_r}g_{i,t}
 🔎 식 (13)–(15)임.
 
 ```math
-s_{i,t}=\operatorname{Sigmoid}(u_t^{\top}e_i),\qquad
-g'_{i,t}=\begin{cases}s_{i,t}, & s_{i,t}\in\operatorname{Topk}(\{s_{j,t}\},K_r)\\0,&\text{otherwise}\end{cases},\qquad
+s_{i,t}=\mathrm{Sigmoid}(u_t^{\top}e_i),\qquad
+g'_{i,t}=\begin{cases}s_{i,t}, & s_{i,t}\in\mathrm{Topk}(\{s_{j,t}\},K_r)\\0,&\text{otherwise}\end{cases},\qquad
 g_{i,t}=\frac{g'_{i,t}}{\sum_j g'_{j,t}}
 ```
 
@@ -202,7 +202,7 @@ g_{i,t}=\frac{g'_{i,t}}{\sum_j g'_{j,t}}
 🔎 1주차 Switch부터 부하 균형은 보조 손실(Aux Loss)로 맞췄음. 문제는 **손실이 크면 Router가 “좋은 Expert”보다 “덜 바쁜 Expert”를 고르도록 Gradient가 섞여 성능이 떨어짐**. V3는 이 신호를 Gradient에서 빼 버림.
 
 ```math
-g'_{i,t}=\begin{cases}s_{i,t}, & s_{i,t}+b_i\in\operatorname{Topk}(\{s_{j,t}+b_j\},K_r)\\0,&\text{otherwise}\end{cases}
+g'_{i,t}=\begin{cases}s_{i,t}, & s_{i,t}+b_i\in\mathrm{Topk}(\{s_{j,t}+b_j\},K_r)\\0,&\text{otherwise}\end{cases}
 ```
 
 - Expert마다 bias `b_i`를 두고 **Top-K를 고를 때만** 점수에 더함.
@@ -220,7 +220,7 @@ g'_{i,t}=\begin{cases}s_{i,t}, & s_{i,t}+b_i\in\operatorname{Topk}(\{s_{j,t}+b_j
 
 ```math
 \mathcal{L}_{\mathrm{Bal}}=\alpha\sum_{i=1}^{N_r}f_iP_i,\qquad
-f_i=\frac{N_r}{K_rT}\sum_{t=1}^{T}\mathbf{1}[i\in\operatorname{Topk}],\qquad
+f_i=\frac{N_r}{K_rT}\sum_{t=1}^{T}\mathbf{1}[i\in\mathrm{Topk}],\qquad
 P_i=\frac{1}{T}\sum_{t=1}^{T}\frac{s_{i,t}}{\sum_j s_{j,t}}
 ```
 
@@ -267,9 +267,9 @@ P_i=\frac{1}{T}\sum_{t=1}^{T}\frac{s_{i,t}}{\sum_j s_{j,t}}
 
 ```math
 \begin{aligned}
-h_i'^{\,k}&=M_k\big[\operatorname{RMSNorm}(h_i^{k-1});\ \operatorname{RMSNorm}(\operatorname{Emb}(t_{i+k}))\big]\\
-h_{1:T-k}^{k}&=\operatorname{TRM}_k\big(h_{1:T-k}'^{\,k}\big)\\
-P_{i+k+1}^{k}&=\operatorname{OutHead}(h_i^{k})
+h_i'^{\,k}&=M_k\left[\mathrm{RMSNorm}(h_i^{k-1});\ \mathrm{RMSNorm}(\mathrm{Emb}(t_{i+k}))\right]\\
+h_{1:T-k}^{k}&=\mathrm{TRM}_k\left(h_{1:T-k}'^{\,k}\right)\\
+P_{i+k+1}^{k}&=\mathrm{OutHead}(h_i^{k})
 \end{aligned}
 ```
 

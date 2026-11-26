@@ -44,7 +44,7 @@ x: d차원 → Up: d_ff차원 → 활성화 함수 → Down: d차원
 🔎 행벡터 `x`를 쓰면 Up 행렬의 열 `w_i`와 Down 행렬의 행 `v_i`를 짝지어 다음처럼 볼 수 있음.
 
 ```math
-\operatorname{FFN}(x)=\sum_{i=1}^{d_{\mathrm{ff}}}\phi(xw_i)\,v_i,
+\mathrm{FFN}(x)=\sum_{i=1}^{d_{\mathrm{ff}}}\phi(xw_i)\,v_i,
 \qquad w_i\in\mathbb{R}^{d\times1},\quad v_i\in\mathbb{R}^{1\times d}
 ```
 
